@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARK Dinosaur Taming Calculator</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#0f1a0f;color:#c8d6c8;padding:24px;max-width:700px;margin:0 auto}
+h1{color:#4caf50;margin-bottom:4px}
+.sub{color:#5a7a5a;font-size:13px;margin-bottom:20px}
+select,button{padding:10px 16px;border-radius:8px;font-size:14px}
+select{background:#1a2a1a;color:#ccc;border:1px solid #2a3a2a;min-width:200px}
+button{background:#4caf50;color:#000;border:none;cursor:pointer;font-weight:600;margin-left:8px}
+.result{margin-top:20px;background:#1a2a1a;padding:20px;border-radius:12px;display:none}
+.result h2{color:#4caf50;margin-bottom:12px}
+.result p{margin:6px 0;font-size:14px}
+.result span{color:#8bc34a;font-weight:600}
+a{color:#4caf50}
+</style>
+</head>
+<body>
+<h1>ARK Survival — Taming Calculator</h1>
+<p class="sub">Quick reference for common tames. Full database at ark2wiki.net.</p>
+<select id="dino">
+<option value="">Select a creature...</option>
+<option data-food="Kibble" data-qty="4" data-time="00:15">Dodo (Lv 150)</option>
+<option data-food="Raw Mutton" data-qty="18" data-time="01:30">T-Rex (Lv 150)</option>
+<option data-food="Kibble" data-qty="8" data-time="00:45">Pteranodon (Lv 150)</option>
+<option data-food="Kibble" data-qty="14" data-time="02:15">Bronto (Lv 150)</option>
+<option data-food="Raw Mutton" data-qty="22" data-time="02:00">Raptor (Lv 150)</option>
+<option data-food="Kibble" data-qty="52" data-time="04:30">Giganotosaurus (Lv 150)</option>
+<option data-food="Kibble" data-qty="7" data-time="00:30">Argentavis (Lv 150)</option>
+</select>
+<button onclick="calc()">Calculate</button>
+<div class="result" id="result">
+<h2 id="dinoName"></h2>
+<p>Best food: <span id="food"></span></p>
+<p>Quantity needed: <span id="qty"></span></p>
+<p>Est. tame time: <span id="time"></span></p>
+<p style="margin-top:16px"><a href="https://ark2wiki.net">Full taming guide → ark2wiki.net</a></p>
+</div>
+<script>
+function calc() {
+  const sel = document.getElementById('dino');
+  const opt = sel.options[sel.selectedIndex];
+  if(!opt.dataset.food) return;
+  document.getElementById('dinoName').textContent = opt.text;
+  document.getElementById('food').textContent = opt.dataset.food;
+  document.getElementById('qty').textContent = opt.dataset.qty;
+  document.getElementById('time').textContent = opt.dataset.time;
+  document.getElementById('result').style.display = 'block';
+}
+</script>
+</body>
+</html>
